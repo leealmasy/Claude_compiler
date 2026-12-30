@@ -1140,9 +1140,16 @@ static Value fn_find_primes(Fn *self, Value *args) {
     }
   }
   done3:;
+  LN = 7;
+  Value t10 = v_n;
+  Value t11 = str_(t10);
+  Value t12 = chkl(v_p, "p");
+  Value t13 = str_(t12);
+  Value t14 = joinn(3, (Value[]){t11, S[0], t13});
+  Value t15 = b_print(1, (Value[]){t14}, NULL);
   LN = 8;
-  Value t10 = chkl(v_p, "p");
-  return t10;
+  Value t16 = chkl(v_p, "p");
+  return t16;
   return NONE;
 }
 
@@ -1150,35 +1157,28 @@ int main(int argc, char **argv) {
   SRCNAME = "my_primes.py";
   rt_init(argc, argv);
   Fn *self = NULL;
-  S[1] = intern(" is PRIME", 9);
-  S[0] = intern("primes\?", 7);
+  S[1] = intern("primes\?", 7);
+  S[0] = intern(" is Prime\? ", 11);
   LN = 1;
-  Value t11 = mkfn(&d1, NULL, NULL, NULL);
-  g_find_primes = t11;
+  Value t17 = mkfn(&d1, NULL, NULL, NULL);
+  g_find_primes = t17;
+  LN = 10;
+  Value t18 = b_print(1, (Value[]){S[1]}, NULL);
   LN = 11;
-  Value t12 = b_print(1, (Value[]){S[0]}, NULL);
-  LN = 12;
   {
-    Value t14 = b_range(2, (Value[]){I(2LL), I(40LL)}, NULL);
-    int64_t i13, n13 = t14.r->n, a13 = t14.r->start, s13 = t14.r->step;
-    for (i13 = 0; i13 < n13; i13++) {
-      g_i = I(a13 + i13 * s13);
-      LN = 13;
-      Value t15 = chk(g_find_primes, "find_primes");
-      Value t16 = chk(g_i, "i");
-      Value t17 = fn_find_primes(t15.fn, (Value[]){t16});
-      LN = 13;
-      if (truthy(t17)) {
-        LN = 14;
-        Value t18 = chk(g_i, "i");
-        Value t19 = str_(t18);
-        Value t20 = joinn(2, (Value[]){t19, S[1]});
-        Value t21 = b_print(1, (Value[]){t20}, NULL);
-      }
-      next13:;
+    Value t20 = b_range(2, (Value[]){I(2LL), I(40LL)}, NULL);
+    int64_t i19, n19 = t20.r->n, a19 = t20.r->start, s19 = t20.r->step;
+    for (i19 = 0; i19 < n19; i19++) {
+      g_i = I(a19 + i19 * s19);
+      LN = 12;
+      Value t21 = chk(g_find_primes, "find_primes");
+      Value t22 = chk(g_i, "i");
+      Value t23 = fn_find_primes(t21.fn, (Value[]){t22});
+      LN = 12;
+      next19:;
     }
   }
-  done13:;
+  done19:;
   fflush(stdout);
   return 0;
 }
